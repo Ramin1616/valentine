@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valentine</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ffd1e8,#ff9fcf);
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+width:90%;
+max-width:400px;
+position:relative;
+}
+
+h1{
+color:#b31263;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+margin:10px;
+}
+
+#yesBtn{
+background:#ff4fa3;
+color:white;
+}
+
+#noBtn{
+background:#ffd6ea;
+position:absolute;
+}
+
+.hidden{
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="questionCard">
+
+<h1 id="questionText">آیا ولنتاین من میشی؟ 💖</h1>
+
+<button id="yesBtn">آره 😍</button>
+<button id="noBtn">نه 😅</button>
+
+</div>
+
+<div class="card hidden" id="resultCard">
+
+<h1>💘 وای خدای من 😍😍😍 مرسی که هستی مهسا!!! 💘</h1>
+
+<p>بهترین تصمیم زندگیت بود 😌❤️</p>
+
+<img id="resultImage" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" width="100%">
+
+</div>
+
+<script>
+
+// =======================
+// 🔹 این قسمت‌ها را می‌توانی تغییر بدهی
+// =======================
+
+// اگر می‌خواهی اسم طرف داخل سوال بیاید اینجا بنویس:
+var personName = " مهسای عزیزتر از جانم";
+
+// اگر نمی‌خواهی اسم بیاید این را false کن:
+var showName = true;
+
+// متن سوال را اینجا می‌توانی عوض کنی:
+var questionMessage = "ولنتاین مبارک، همیشه و همه جا به یادتم و دوستت دارم😍😍😍 تو چی؟ 💖";
+
+// متن بعد از Yes را اینجا عوض کن:
+var successMessage = "میدونستم مهروبونی و تو هم دوستم داری 😌❤️";
+
+// لینک گیف یا عکس را اینجا عوض کن:
+var imageURL = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNW85aTVreWx6ZWVqdTd0OGliOWNod2R1MzI0ejV4d3Fsem5qZzNrMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/RB46T9ysjzDEs/giphy.gif";
+
+// =======================
+
+var questionText = document.getElementById("questionText");
+var resultCard = document.getElementById("resultCard");
+var questionCard = document.getElementById("questionCard");
+var noBtn = document.getElementById("noBtn");
+var yesBtn = document.getElementById("yesBtn");
+var resultImage = document.getElementById("resultImage");
+
+if(showName){
+questionText.innerText = personName + "، " + questionMessage;
+}else{
+questionText.innerText = questionMessage;
+}
+
+resultCard.querySelector("p").innerText = successMessage;
+resultImage.src = imageURL;
+
+function moveNo(){
+var x = Math.random() * 250;
+var y = Math.random() * 150;
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.addEventListener("click", function(){
+questionCard.classList.add("hidden");
+resultCard.classList.remove("hidden");
+});
+
+moveNo();
+
+</script>
+
+</body>
+</html>
